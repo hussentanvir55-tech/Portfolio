@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hussen Tanvir - Personal Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #1e3c72;
+      --accent-2: #2563eb;
+      --chip-bg: #e8f0fe;
+      --border: #e5e7eb;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --chip-bg: rgba(56, 189, 248, 0.14);
+      --border: #334155;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3c72, #2563eb);
+      color: #fff;
+      text-align: center;
+      padding: 48px 20px 88px;
+      position: relative;
+      z-index: 1;
+    }
+    .top-controls {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      display: flex;
+      gap: 8px;
+      z-index: 3;
+    }
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+    .avatar {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 3px solid rgba(255, 255, 255, 0.7);
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.55rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 1.02rem;
+      opacity: 0.92;
+      letter-spacing: 0.3px;
+    }
+    .container {
+      max-width: 840px;
+      width: 100%;
+      margin: -48px auto 32px;
+      padding: 0 20px;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+    .tab-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 18px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      background: var(--chip-bg);
+      color: var(--accent);
+    }
+    .tab-btn.active {
+      background: #1e3c72;
+      color: #fff;
+    }
+    .card {
+      display: none;
+      background: var(--surface);
+      padding: 32px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      animation: fadeIn 0.25s ease;
+    }
+    .card.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--accent);
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 10px;
+      font-size: 1.55rem;
+      letter-spacing: 0.3px;
+    }
+    /* About Section Stylish Design */
+    .about-box {
+      background: var(--bg);
+      border-left: 4px solid var(--accent-2);
+      padding: 22px 26px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    #aboutText {
+      font-family: 'Playfair Display', Georgia, "Hiragino Sans", serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--text);
+      letter-spacing: 0.2px;
+    }
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .highlight-card {
+      background: var(--chip-bg);
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .highlight-card strong {
+      display: block;
+      color: var(--accent);
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .highlight-card span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Upgraded Projects Section */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .project-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .project-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent-2);
+    }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .project-item h3 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 0;
+    }
+    .project-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .project-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .project-tech span {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .project-links a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* PDF Preview Modal */
+    .cad-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .cad-modal.open {
+      display: flex;
+    }
+    .cad-modal-box {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 920px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .cad-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .cad-modal-frame {
+      width: 100%;
+      height: 72vh;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill-tag {
+      background: var(--chip-bg);
+      color: var(--accent);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .info-list {
+      list-style: none;
+    }
+    .info-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+    .info-list li:last-child {
+      border-bottom: none;
+    }
+    .info-list a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .info-list a:hover {
+      text-decoration: underline;
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .copy-btn:hover {
+      background: var(--chip-bg);
+      color: var(--accent);
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 520px) {
+      header {
+        padding: 64px 16px 84px;
+      }
+      header h1 {
+        font-size: 2rem;
+      }
+      .card {
+        padding: 22px;
+      }
+      .tab-btn {
+        padding: 8px 12px;
+        font-size: 0.86rem;
+      }
+    }
+    @media print {
+      .top-controls, .tab-bar, .copy-btn, .cad-modal { display: none; }
+      .card { display: block !important; box-shadow: none; margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-controls">
+      <button class="ctrl-btn" id="langBtn" onclick="toggleLang()">日本語</button>
+      <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()">Theme</button>
+    </div>
+    <div class="avatar">
+      <img src="Tanvir.PNG" alt="Hussen Tanvir">
+    </div>
+    <h1 id="nameTitle">Hussen Tanvir</h1>
+    <p id="roleSub">CAD IT Graduate | Aspiring IT Professional | Tokyo</p>
+  </header>
+
+  <div class="container">
+    <div class="tab-bar">
+      <button class="tab-btn active" data-i18n="tabAbout" onclick="openTab('about', this)">About</button>
+      <button class="tab-btn" data-i18n="tabEdu" onclick="openTab('education', this)">Education</button>
+      <button class="tab-btn" data-i18n="tabProj" onclick="openTab('projects', this)">Projects</button>
+      <button class="tab-btn" data-i18n="tabSkills" onclick="openTab('skills', this)">Skills</button>
+      <button class="tab-btn" data-i18n="tabContact" onclick="openTab('contact', this)">Contact Info</button>
+    </div>
+
+    <div id="about" class="card active">
+      <h2 data-i18n="aboutHeading">About Me</h2>
+      <div class="about-box">
+        <p id="aboutText">Hi! I’m Hussen Tanvir, a detail-oriented graduate and aspiring IT professional based in Tokyo. I enjoy learning practical tools, keeping high standards in team environments, and building clean web and technical solutions.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <strong data-i18n="hl1Title">Tokyo, Japan</strong>
+          <span data-i18n="hl1Sub">Based In</span>
+        </div>
+        <div class="highlight-card">
+          <strong data-i18n="hl2Title">CAD &amp; IT</strong>
+          <span data-i18n="hl2Sub">Academic Background</span>
+        </div>
+        <div class="highlight-card">
+          <strong data-i18n="hl3Title">Web &amp; Tech</strong>
+          <span data-i18n="hl3Sub">Current Focus</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="education" class="card">
+      <h2 data-i18n="eduHeading">Education &amp; Milestones</h2>
+      <ul class="info-list">
+        <li><span><strong>CAD製図専門学校</strong> — CAD &amp; IT Studies</span><span>2026</span></li>
+        <li><span><strong>Core Focus</strong> — Web Development, CAD Drafting, Java, Python, IT Fundamentals</span><span>Tokyo</span></li>
+      </ul>
+    </div>
+
+    <!-- ===================================================
+         PROJECTS SECTION (3 CAD PDF PROJECTS IN SERIAL)
+         =================================================== -->
+    <div id="projects" class="card">
+      <h2 data-i18n="projHeading">Projects</h2>
+      <div class="project-grid">
+
+        <!-- CAD PROJECT 1 (cad-1.pdf) -->
+        <div class="project-item">
+          <div>
+            <div class="project-top">
+              <h3 data-i18n="p1Title">01. Community Center Plan (公民館)</h3>
+              <span class="project-badge">2D CAD</span>
+            </div>
+            <p data-i18n="p1Desc">2D architectural CAD layout with rooms, staircase, sanitary block, doors, and kitchen.</p>
+            <div class="project-tech">
+              <span>AutoCAD</span>
+              <span>2D Plan</span>
+              <span>PDF</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <button type="button" class="copy-btn" onclick="openPdfModal('cad-1.pdf', '01. Community Center Plan (公民館)')">Preview</button>
+            <a href="cad-1.pdf" target="_blank" rel="noopener">Open</a>
+            <a href="cad-1.pdf" download>Download</a>
+          </div>
+        </div>
+
+        <!-- CAD PROJECT 2 (cad-2.pdf) -->
+        <div class="project-item">
+          <div>
+            <div class="project-top">
+              <h3 data-i18n="p2Title">02. Residential Floor Plan A</h3>
+              <span class="project-badge">2D CAD</span>
+            </div>
+            <p data-i18n="p2Desc">House layout featuring LDK, kitchen, pantry (食品庫), bathroom, washroom, master bedroom with closets, entrance porch, and deck.</p>
+            <div class="project-tech">
+              <span>AutoCAD</span>
+              <span>Floor Plan</span>
+              <span>PDF</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <button type="button" class="copy-btn" onclick="openPdfModal('cad-2.pdf', '02. Residential Floor Plan A')">Preview</button>
+            <a href="cad-2.pdf" target="_blank" rel="noopener">Open</a>
+            <a href="cad-2.pdf" download>Download</a>
+          </div>
+        </div>
+
+        <!-- CAD PROJECT 3 (cad-3.pdf) -->
+        <div class="project-item">
+          <div>
+            <div class="project-top">
+              <h3 data-i18n="p3Title">03. Residential Floor Plan B (吹抜)</h3>
+              <span class="project-badge">2D CAD</span>
+            </div>
+            <p data-i18n="p3Desc">Residential layout featuring open-ceiling living/dining (上部吹抜), kitchen, storage (物入), bathroom, washroom, master bedroom, closets, and deck.</p>
+            <div class="project-tech">
+              <span>AutoCAD</span>
+              <span>Floor Plan</span>
+              <span>PDF</span>
+            </div>
+          </div>
+          <div class="project-links">
+            <button type="button" class="copy-btn" onclick="openPdfModal('cad-3.pdf', '03. Residential Floor Plan B (吹抜)')">Preview</button>
+            <a href="cad-3.pdf" target="_blank" rel="noopener">Open</a>
+            <a href="cad-3.pdf" download>Download</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="skills" class="card">
+      <h2 data-i18n="skillsHeading">Skills</h2>
+      <div class="skills">
+        <span class="skill-tag">HTML / CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">CAD Drafting</span>
+        <span class="skill-tag">IT Fundamentals</span>
+        <span class="skill-tag">Japanese / English</span>
+      </div>
+    </div>
+
+    <div id="contact" class="card">
+      <h2 data-i18n="contactHeading">Contact Info</h2>
+      <ul class="info-list">
+        <li>
+          <span><strong>Email:</strong> <a href="mailto:your.email@example.com" id="emailLink">your.email@example.com</a></span>
+          <button class="copy-btn" onclick="copyText('your.email@example.com', this)">Copy</button>
+        </li>
+        <li>
+          <span><strong>Location:</strong> Tokyo, Japan</span>
+        </li>
+        <li>
+          <span><strong>GitHub:</strong> <a href="https://github.com/yourusername" target="_blank" rel="noopener">github.com/yourusername</a></span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PDF Preview Modal -->
+  <div id="pdfModal" class="cad-modal" onclick="if(event.target===this)closePdfModal()">
+    <div class="cad-modal-box">
+      <div class="cad-modal-top">
+        <strong id="pdfModalTitle">CAD PDF Preview</strong>
+        <div style="display:flex; gap:8px;">
+          <a id="pdfNewTabLink" href="#" target="_blank" rel="noopener" class="copy-btn">New Tab</a>
+          <button type="button" class="copy-btn" onclick="closePdfModal()">Close</button>
+        </div>
+      </div>
+      <iframe id="pdfFrame" class="cad-modal-frame" src=""></iframe>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Hussen Tanvir. All rights reserved.
+  </footer>
+
+  <script>
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.card').forEach(card => card.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = currentLang === 'en' ? 'Copied!' : 'コピー済み';
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      });
+    }
+
+    function openPdfModal(url, title) {
+      document.getElementById('pdfFrame').src = url;
+      document.getElementById('pdfNewTabLink').href = url;
+      document.getElementById('pdfModalTitle').textContent = title;
+      document.getElementById('pdfModal').classList.add('open');
+    }
+
+    function closePdfModal() {
+      document.getElementById('pdfModal').classList.remove('open');
+      document.getElementById('pdfFrame').src = '';
+    }
+
+    let currentLang = 'en';
+    const translations = {
+      en: {
+        langBtn: '日本語',
+        themeBtn: 'Theme',
+        roleSub: 'CAD IT Graduate | Aspiring IT Professional | Tokyo',
+        tabAbout: 'About',
+        tabEdu: 'Education',
+        tabProj: 'Projects',
+        tabSkills: 'Skills',
+        tabContact: 'Contact Info',
+        aboutHeading: 'About Me',
+        aboutText: 'Hi! I’m Hussen Tanvir, a detail-oriented graduate and aspiring IT professional based in Tokyo. I enjoy learning practical tools, keeping high standards in team environments, and building clean web and technical solutions.',
+        hl1Title: 'Tokyo, Japan',
+        hl1Sub: 'Based In',
+        hl2Title: 'CAD & IT',
+        hl2Sub: 'Academic Background',
+        hl3Title: 'Web & Tech',
+        hl3Sub: 'Current Focus',
+        eduHeading: 'Education & Milestones',
+        projHeading: 'Projects',
+        p1Title: '01. Community Center Plan (公民館)',
+        p1Desc: '2D architectural CAD layout with rooms, staircase, sanitary block, doors, and kitchen.',
+        p2Title: '02. Residential Floor Plan A',
+        p2Desc: 'House layout featuring LDK, kitchen, pantry (食品庫), bathroom, washroom, master bedroom with closets, entrance porch, and deck.',
+        p3Title: '03. Residential Floor Plan B (吹抜)',
+        p3Desc: 'Residential layout featuring open-ceiling living/dining (上部吹抜), kitchen, storage (物入), bathroom, washroom, master bedroom, closets, and deck.',
+        skillsHeading: 'Skills',
+        contactHeading: 'Contact Info'
+      },
+      ja: {
+        langBtn: 'EN',
+        themeBtn: 'テーマ',
+        roleSub: 'CAD・IT卒業生 | ITエンジニア志望 | 東京',
+        tabAbout: '自己紹介',
+        tabEdu: '学歴',
+        tabProj: 'プロジェクト',
+        tabSkills: 'スキル',
+        tabContact: '連絡先',
+        aboutHeading: '自己紹介',
+        aboutText: 'こんにちは！東京を拠点に活動しているフセン・タンビルです。実用的なツールの習得やチームワークを大切にし、見やすく使いやすいWeb・技術ソリューションの作成に取り組んでいます。',
+        hl1Title: '東京・日本',
+        hl1Sub: '拠点',
+        hl2Title: 'CAD・IT',
+        hl2Sub: '専攻',
+        hl3Title: 'Web・技術',
+        hl3Sub: '現在の注力分野',
+        eduHeading: '学歴・主な実績',
+        projHeading: 'プロジェクト',
+        p1Title: '01. 公民館（生徒用）平面図',
+        p1Desc: '居室・階段・水回り・建具・キッチン設備を含む2D CAD建築図面。',
+        p2Title: '02. 住宅平面図 A',
+        p2Desc: 'LDK・キッチン・食品庫・浴室・洗面室・主寝室・クロゼット・ポーチ・デッキを含む2D住宅図面。',
+        p3Title: '03. 住宅平面図 B（上部吹抜）',
+        p3Desc: '上部吹抜付きリビング・ダイニング・キッチン・物入・浴室・洗面室・主寝室・クロゼット・デッキを含む2D住宅図面。',
+        skillsHeading: 'スキル',
+        contactHeading: '連絡先'
+      }
+    };
+
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'ja' : 'en';
+      const t = translations[currentLang];
+      document.getElementById('langBtn').textContent = t.langBtn;
+      document.getElementById('themeBtn').textContent = t.themeBtn;
+      document.getElementById('roleSub').textContent = t.roleSub;
+      document.getElementById('aboutText').textContent = t.aboutText;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+    }
+  </script>
+</body>
+</html>
